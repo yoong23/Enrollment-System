@@ -1,0 +1,30 @@
+<!-- Course form (add + edit) -->
+<dialog id="course-dialog">
+  <form id="course-form">
+    <h2 id="course-dialog-title">New course</h2>
+    <div class="row">
+      <label>Course code <input name="code" required maxlength="20" placeholder="CS204"></label>
+      <label>Units <input name="units" type="text" inputmode="numeric" pattern="[1-6]" maxlength="1" value="3" autocomplete="off" required title="Type a number from 1 to 6"></label>
+    </div>
+    <label>Course title <input name="title" required maxlength="120"></label>
+    <div class="row">
+      <label>Program <select name="program" data-programs="course"></select></label>
+      <label>Year level
+        <select name="year_level">
+          <option value="">Not set</option>
+          <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option>
+        </select>
+      </label>
+    </div>
+    <label>Semester
+      <select name="semester">
+        <option value="">Not set</option><option value="1">1st semester</option><option value="2">2nd semester</option><option value="3">Summer</option>
+      </select>
+    </label>
+    <p class="form-error" role="alert"></p>
+    <div class="actions">
+      <button type="button" class="btn ghost" data-close>Cancel</button>
+      <button type="submit" class="btn primary">Save course</button>
+    </div>
+  </form>
+</dialog>

@@ -1,0 +1,21 @@
+<!-- Sign-in page -->
+<section id="login-screen" hidden>
+  <div class="login-brand">
+    <h1>Enrollment<br>Registration</h1>
+    <p class="login-tag" id="login-college"></p>
+  </div>
+  <div class="login-side">
+    <form id="login-form" class="login-card">
+      <span class="login-icon"><svg class="ic"><use href="#i-lock"/></svg></span>
+      <div>
+        <h2>Sign in</h2>
+        <p class="login-hint">Use your admin account to continue.</p>
+      </div>
+      <label>Username <input name="username" autocomplete="username" required autofocus></label>
+      <label>Password <input name="password" type="password" data-secret autocomplete="current-password" required></label>
+      <label class="check"><input type="checkbox" data-show-password> Show password</label>
+      <p class="form-error" role="alert"></p>
+      <button type="submit" class="btn primary wide">Sign in</button>
+    </form>
+  </div>
+</section>

@@ -1,0 +1,47 @@
+<!-- Student Records page: one record per student per term (courses, grades, units, GWA, tuition) -->
+<section id="page-records" class="page" hidden>
+  <div class="page-actions">
+    <button type="button" id="new-term" class="btn ghost"><svg class="ic"><use href="#i-plus"/></svg>New term</button>
+    <button type="button" id="new-record" class="btn primary"><svg class="ic"><use href="#i-plus"/></svg>New record</button>
+  </div>
+
+  <div class="mini-stats" id="record-stats"></div>
+
+  <div class="panel flush">
+    <div class="toolbar">
+      <div class="search"><svg class="ic"><use href="#i-search"/></svg>
+        <input id="r-search" type="search" placeholder="Search name, student no., or program" aria-label="Search records"></div>
+      <select id="r-program" data-programs="filter" aria-label="Filter by program"></select>
+      <select id="r-year" aria-label="Filter by year level">
+        <option value="">All years</option>
+        <option value="1">Year 1</option><option value="2">Year 2</option><option value="3">Year 3</option>
+        <option value="4">Year 4</option>
+      </select>
+      <select id="r-status" aria-label="Filter by status">
+        <option value="">All statuses</option><option>Regular</option><option>Irregular</option>
+      </select>
+      <select id="r-has" aria-label="Filter by record">
+        <option value="">All students</option><option value="with">With a record</option><option value="none">Without a record</option>
+      </select>
+      <select id="r-sort" aria-label="Sort by">
+        <option value="name">Sort: Name</option>
+        <option value="student_no">Sort: Student no.</option>
+        <option value="program">Sort: Program</option>
+        <option value="year_level">Sort: Year level</option>
+        <option value="status">Sort: Status</option>
+        <option value="courses">Sort: Courses</option>
+        <option value="total_units">Sort: Units</option>
+        <option value="gwa">Sort: GWA</option>
+        <option value="tuition">Sort: Tuition</option>
+      </select>
+      <button type="button" id="r-order" class="btn ghost" aria-label="Toggle sort order"><svg class="ic"><use href="#i-sort"/></svg><span></span></button>
+    </div>
+    <div class="tablewrap">
+      <table id="record-table">
+        <thead><tr><th>Student</th><th>Program</th><th class="num">Courses</th><th class="num">Units</th><th class="num">GWA</th><th class="num">Tuition</th><th class="num">Actions</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="table-foot" id="record-count"></div>
+  </div>
+</section>

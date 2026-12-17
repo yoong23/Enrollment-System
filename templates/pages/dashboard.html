@@ -1,0 +1,45 @@
+<!-- Dashboard page: the summary of everything for the chosen term -->
+<section id="page-dashboard" class="page">
+  <div class="hero">
+    <div class="hero-text">
+      <h2 id="hero-greeting">Welcome back</h2>
+      <p id="hero-sub"></p>
+    </div>
+    <div class="hero-actions">
+      <label class="hero-term">Term <input id="term-input" type="text" list="term-list" autocomplete="off" spellcheck="false" placeholder="Type a term, e.g. 1st Semester 2026-2027" aria-label="Term"></label>
+      <datalist id="term-list"></datalist>
+      <button type="button" class="btn light" data-goto="students" data-open="new-student"><svg class="ic"><use href="#i-plus"/></svg>New student</button>
+      <button type="button" class="btn glass" data-goto="records" data-open="new-record"><svg class="ic"><use href="#i-records"/></svg>New record</button>
+    </div>
+  </div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="grid-3">
+    <section class="panel"><h3>Regular and irregular</h3><div id="status-body"></div></section>
+    <section class="panel"><h3>Students by year level</h3><div id="year-body"></div></section>
+    <section class="panel"><h3>Highest GWA</h3><div id="top-body"></div></section>
+  </div>
+
+  <div class="grid-main">
+    <section class="panel flush">
+      <div class="toolbar">
+        <h3>Students by <span id="group-name">program</span></h3>
+        <div class="seg" role="group" aria-label="Group by">
+          <button type="button" data-group="program" class="on">Program</button>
+          <button type="button" data-group="department">Department</button>
+        </div>
+      </div>
+      <div class="tablewrap">
+        <table id="group-table">
+          <thead>
+            <tr><th id="group-th">Program</th><th class="num">Enrolled</th><th class="num">Regular</th><th class="num">Irregular</th><th class="num">Units</th><th class="num">Avg GWA</th><th class="num">Tuition</th></tr>
+          </thead>
+          <tbody></tbody>
+          <tfoot></tfoot>
+        </table>
+      </div>
+    </section>
+    <section class="panel"><h3>Recently added</h3><div id="recent-body"></div></section>
+  </div>
+</section>

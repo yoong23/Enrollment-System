@@ -1,0 +1,31 @@
+<!-- Student form (add + edit) -->
+<dialog id="student-dialog">
+  <form id="student-form">
+    <h2 id="student-dialog-title">New student</h2>
+    <label>Student number <input name="student_no" required maxlength="20" placeholder="2024-0001"></label>
+    <div class="row">
+      <label>First name <input name="first_name" required maxlength="60"></label>
+      <label>Last name <input name="last_name" required maxlength="60"></label>
+    </div>
+    <div class="row">
+      <label>Program <select name="program" data-programs="form" required></select></label>
+      <label>Year level
+        <select name="year_level" required>
+          <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option>
+        </select>
+      </label>
+    </div>
+    <div class="row">
+      <label>Status
+        <select name="status"><option>Regular</option><option>Irregular</option></select>
+      </label>
+      <label>Email (optional) <input name="email" type="email" maxlength="120"></label>
+    </div>
+    <label>Department <input name="department" maxlength="80" list="dept-list"></label>
+    <p class="form-error" role="alert"></p>
+    <div class="actions">
+      <button type="button" class="btn ghost" data-close>Cancel</button>
+      <button type="submit" class="btn primary">Save student</button>
+    </div>
+  </form>
+</dialog>

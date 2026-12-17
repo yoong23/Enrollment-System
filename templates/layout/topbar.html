@@ -1,0 +1,19 @@
+<!-- Top bar: page title, dark mode switch, profile icon with the admin name -->
+<header class="topbar">
+  <div class="topbar-left">
+    <button type="button" id="menu-btn" class="icon-btn menu-btn" aria-label="Open menu"><svg class="ic"><use href="#i-menu"/></svg></button>
+    <div>
+      <h1 id="page-title">Dashboard</h1>
+      <p id="page-sub" class="page-sub"></p>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <button type="button" id="theme-switch" class="icon-btn theme" role="switch" aria-checked="false" aria-label="Dark mode" title="Dark mode">
+      <svg class="ic moon"><use href="#i-moon"/></svg><svg class="ic sun"><use href="#i-sun"/></svg>
+    </button>
+    <button type="button" id="profile" class="profile" aria-label="Open settings">
+      <span class="avatar" aria-hidden="true"><svg class="ic"><use href="#i-user"/></svg></span>
+      <span id="whoami" class="profile-name">admin</span>
+    </button>
+  </div>
+</header>

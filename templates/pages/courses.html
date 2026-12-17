@@ -1,0 +1,32 @@
+<!-- Courses page: the course offerings of the college (CCIS) only -->
+<section id="page-courses" class="page" hidden>
+  <div class="mini-stats" id="course-stats"></div>
+  <div class="panel flush">
+    <div class="toolbar">
+      <div class="search"><svg class="ic"><use href="#i-search"/></svg>
+        <input id="c-search" type="search" placeholder="Search course code or title" aria-label="Search courses"></div>
+      <select id="c-program" data-programs="course-filter" aria-label="Filter by program"></select>
+      <select id="c-year" aria-label="Filter by year level">
+        <option value="">All years</option>
+        <option value="1">Year 1</option><option value="2">Year 2</option><option value="3">Year 3</option><option value="4">Year 4</option>
+      </select>
+      <select id="c-sem" aria-label="Filter by semester">
+        <option value="">All semesters</option><option value="1">1st semester</option><option value="2">2nd semester</option><option value="3">Summer</option>
+      </select>
+      <select id="c-sort" aria-label="Sort by">
+        <option value="curriculum">Sort: Curriculum</option>
+        <option value="code">Sort: Course code</option>
+        <option value="title">Sort: Title</option>
+        <option value="units">Sort: Units</option>
+      </select>
+      <button type="button" id="new-course" class="btn primary"><svg class="ic"><use href="#i-plus"/></svg>New course</button>
+    </div>
+    <div class="tablewrap">
+      <table id="course-table">
+        <thead><tr><th>Code</th><th>Course title</th><th>Program</th><th>Year</th><th>Semester</th><th class="num">Units</th><th class="num">Actions</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="table-foot" id="course-count"></div>
+  </div>
+</section>

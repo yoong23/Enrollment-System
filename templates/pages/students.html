@@ -1,0 +1,35 @@
+<!-- Student page: student profiles. Add, edit, and delete students. -->
+<section id="page-students" class="page" hidden>
+  <div class="panel flush">
+    <div class="toolbar">
+      <div class="search"><svg class="ic"><use href="#i-search"/></svg>
+        <input id="s-search" type="search" placeholder="Search name, student no., or program" aria-label="Search students"></div>
+      <select id="s-program" data-programs="filter" aria-label="Filter by program"></select>
+      <select id="s-year" aria-label="Filter by year level">
+        <option value="">All years</option>
+        <option value="1">Year 1</option><option value="2">Year 2</option><option value="3">Year 3</option>
+        <option value="4">Year 4</option>
+      </select>
+      <select id="s-status" aria-label="Filter by status">
+        <option value="">All statuses</option><option>Regular</option><option>Irregular</option>
+      </select>
+      <select id="s-sort" aria-label="Sort by">
+        <option value="name">Sort: Name</option>
+        <option value="student_no">Sort: Student no.</option>
+        <option value="program">Sort: Program</option>
+        <option value="year_level">Sort: Year level</option>
+        <option value="status">Sort: Status</option>
+        <option value="added">Sort: Date added</option>
+      </select>
+      <button type="button" id="s-order" class="btn ghost" aria-label="Toggle sort order"><svg class="ic"><use href="#i-sort"/></svg><span></span></button>
+      <button type="button" id="new-student" class="btn primary"><svg class="ic"><use href="#i-plus"/></svg>New student</button>
+    </div>
+    <div class="tablewrap">
+      <table id="student-table">
+        <thead><tr><th>Student</th><th>Program</th><th>Status</th><th>Email</th><th class="num">Actions</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="table-foot" id="student-count"></div>
+  </div>
+</section>

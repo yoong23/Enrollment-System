@@ -1,0 +1,22 @@
+<!-- New term: pick the semester and the school year (the label looks like "1st Semester 2026-2027") -->
+<dialog id="term-dialog">
+  <form id="term-form">
+    <h2>New term</h2>
+    <label>Semester
+      <select name="semester" required>
+        <option value="1st Semester">1st Semester</option>
+        <option value="2nd Semester">2nd Semester</option>
+        <option value="Summer">Summer</option>
+      </select>
+    </label>
+    <label>School year
+      <select name="school_year" id="term-year" required></select>
+    </label>
+    <p class="limit" id="term-preview"></p>
+    <p class="form-error" role="alert"></p>
+    <div class="actions">
+      <button type="button" class="btn ghost" data-close>Cancel</button>
+      <button type="submit" class="btn primary">Create term</button>
+    </div>
+  </form>
+</dialog>

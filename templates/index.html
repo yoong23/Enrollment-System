@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enrollment Registration</title>
+  <script>
+    // Apply the saved light/dark choice before the page paints, so it never flashes.
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("theme"); } catch (e) {}
+      var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.dataset.theme = dark ? "dark" : "light";
+    })();
+  </script>
+  <!-- Plus Jakarta Sans loads when you are online; offline the page falls back to Segoe UI / system fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <!-- One stylesheet per part of the site -->
+  {% for name in ["theme", "base", "layout", "login", "dashboard", "students", "courses", "records", "settings", "print"] %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/' ~ name ~ '.css') }}">
+  {% endfor %}
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+  {% include "layout/icons.html" %}
+
+  {% include "login.html" %}
+
+  <div id="app" hidden>
+    {% include "layout/sidebar.html" %}
+
+    <div class="main">
+      {% include "layout/topbar.html" %}
+
+      <main>
+        {% include "pages/dashboard.html" %}
+        {% include "pages/students.html" %}
+        {% include "pages/courses.html" %}
+        {% include "pages/records.html" %}
+        {% include "pages/settings.html" %}
+      </main>
+    </div>
+  </div>
+
+  {% include "dialogs/student.html" %}
+  {% include "dialogs/profile.html" %}
+  {% include "dialogs/course.html" %}
+  {% include "dialogs/record.html" %}
+  {% include "dialogs/new_record.html" %}
+  {% include "dialogs/term.html" %}
+
+  <datalist id="dept-list"></datalist>
+
+  <!-- Filled in by records.js when you press Print slip; only this is visible when printing -->
+  <div id="print-sheet"></div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- One script per part of the site. The order matters: core first, main last. -->
+  {% for name in ["core", "terms", "layout", "login", "dashboard", "students", "courses", "records", "settings", "main"] %}
+  <script src="{{ url_for('static', filename='js/' ~ name ~ '.js') }}"></script>
+  {% endfor %}
+</body>
+</html>

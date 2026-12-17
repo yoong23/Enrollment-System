@@ -1,0 +1,17 @@
+<!-- New record: pick a student without a record yet, then the courses they are taking this term -->
+<dialog id="newrec-dialog">
+  <form id="newrec-form">
+    <h2 id="newrec-title">New record</h2>
+    <label>Student <select name="student_id" id="newrec-student" required></select></label>
+    <div>
+      <p class="field-label">Courses</p>
+      <div class="check-list" id="newrec-courses"></div>
+      <p class="limit" id="newrec-units"></p>
+    </div>
+    <p class="form-error" role="alert"></p>
+    <div class="actions">
+      <button type="button" class="btn ghost" data-close>Cancel</button>
+      <button type="submit" class="btn primary">Save record</button>
+    </div>
+  </form>
+</dialog>

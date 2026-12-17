@@ -1,0 +1,28 @@
+<!-- Settings page: admin name and password -->
+<section id="page-settings" class="page" hidden>
+  <div class="settings-grid">
+    <div class="panel">
+      <h3>Admin name</h3>
+      <p class="muted">This is the name shown next to the profile icon. You also sign in with it.</p>
+      <form id="profile-form" class="stack">
+        <label>Name <input name="username" required minlength="3" maxlength="40" autocomplete="username"></label>
+        <p class="form-error" role="alert"></p>
+        <div><button type="submit" class="btn primary">Save name</button></div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h3>Password</h3>
+      <p class="muted">Use at least 6 characters.</p>
+      <form id="password-form" class="stack">
+        <label>Current password <input name="current" type="password" data-secret autocomplete="current-password" required></label>
+        <label>New password <input name="new" type="password" data-secret autocomplete="new-password" minlength="6" required></label>
+        <label>Confirm new password <input name="confirm" type="password" data-secret autocomplete="new-password" minlength="6" required></label>
+        <label class="check"><input type="checkbox" data-show-password> Show passwords</label>
+        <p class="form-error" role="alert"></p>
+        <div><button type="submit" class="btn primary">Change password</button></div>
+      </form>
+    </div>
+
+  </div>
+</section>
