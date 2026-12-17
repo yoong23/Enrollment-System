@@ -1,4 +1,4 @@
-# Enrollment Registration (MCO3)
+# Enrollment Registration (MCO-3)
 
 Multi-paradigm mini-project: an enrollment and registration system for student records.
 
