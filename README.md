@@ -64,7 +64,7 @@ enrollment_system/
     img/                campus.jpg (the sign-in background)
 ```
 
-## Where to change what
+## Where to change what?
 
 | I want to change... | Open these |
 |---|---|
