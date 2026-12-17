@@ -1,0 +1,30 @@
+/* Student page: the student list and the profile sheet that slides in from the right. */
+#student-table tbody tr { cursor: pointer; }
+
+dialog.sheet {
+  position: fixed; inset: 0 0 0 auto; margin: 0; width: min(30rem, 100vw); max-width: 100vw; height: 100dvh; max-height: 100dvh;
+  border-radius: 28px 0 0 28px; animation: sheet-in 0.25s ease-out;
+}
+dialog.sheet[open] { display: flex; flex-direction: column; }
+#profile-body { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+@keyframes sheet-in { from { transform: translateX(32px); opacity: 0; } to { transform: none; opacity: 1; } }
+.sheet-head { position: relative; padding: 1.6rem 1.6rem 1.4rem; color: #fff; background: radial-gradient(circle at 95% -20%, rgba(34, 211, 238, 0.4), transparent 50%), linear-gradient(120deg, #3a32c2, #7655ee); }
+.sheet-head .icon-btn { position: absolute; top: 1rem; right: 1rem; color: #fff; }
+.sheet-head .icon-btn:hover { background: rgba(255, 255, 255, 0.18); color: #fff; }
+.sheet-head h2 { margin: 0.9rem 0 0.15rem; font-size: 1.4rem; }
+.sheet-head p { margin: 0 0 0.7rem; opacity: 0.85; font-size: 0.9rem; }
+.sheet-head .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.sheet-head .chip { background: rgba(255, 255, 255, 0.2); color: #fff; }
+.sheet-body { padding: 1.4rem 1.6rem; overflow: auto; flex: 1; }
+.sheet-body h3 { margin: 1.4rem 0 0.6rem; }
+.facts { margin: 0; display: grid; gap: 0.1rem; }
+.facts div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.55rem 0; border-bottom: 1px solid var(--line); font-size: 0.9rem; }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; font-weight: 600; text-align: right; }
+.trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; margin-top: 1.2rem; }
+.sheet-body table th, .sheet-body table td { padding: 0.55rem 0.4rem; }
+.sheet-foot { display: flex; flex-wrap: wrap; gap: 0.6rem; padding: 1rem 1.6rem; border-top: 1px solid var(--line); }
+.sheet-foot .btn.primary { margin-left: auto; }
+
+@media (prefers-reduced-motion: reduce) { dialog.sheet { animation: none; } }
+@media (max-width: 960px) { dialog.sheet { border-radius: 0; } }

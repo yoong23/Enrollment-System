@@ -1,0 +1,27 @@
+/* Sign-in page: campus photo under a light green gradient, title on the left, sign-in card on the right. */
+#login-screen {
+  min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); color: #0f3d2a;
+  background:
+    linear-gradient(100deg, rgba(226, 247, 224, 0.94) 0%, rgba(190, 233, 190, 0.78) 42%, rgba(160, 220, 170, 0.42) 100%),
+    url("/static/img/campus.jpg") center / cover no-repeat,
+    #cfeccf;
+}
+.login-brand { display: flex; flex-direction: column; justify-content: center; padding: 3rem clamp(1.5rem, 6vw, 6rem); }
+.login-brand h1 { font-size: clamp(2.4rem, 5.4vw, 4.4rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1.04; color: #0b3320; }
+.login-tag { margin: 1.4rem 0 0; max-width: 28rem; font-size: 1.1rem; font-weight: 500; color: #1d5a3b; }
+.login-side { display: flex; align-items: center; justify-content: center; padding: 2rem; }
+.login-card {
+  width: min(24.5rem, 100%); background: var(--dialog); color: var(--text); border-radius: 26px;
+  padding: 2rem 1.8rem; display: grid; gap: 1rem; box-shadow: 0 30px 70px rgba(15, 60, 40, 0.35);
+}
+.login-icon { width: 48px; height: 48px; border-radius: 15px; display: grid; place-items: center; background: var(--grad); color: #fff; box-shadow: 0 8px 20px rgba(79, 70, 216, 0.35); }
+.login-icon .ic { width: 22px; height: 22px; }
+.login-card h2 { font-size: 1.6rem; }
+.login-hint { margin: 0.2rem 0 0; color: var(--muted); font-size: 0.92rem; }
+.login-card label { display: grid; gap: 0.3rem; font-size: 0.8rem; font-weight: 600; color: var(--muted); }
+.login-card input { width: 100%; color: var(--text); padding: 0.7rem 0.85rem; }
+
+@media (max-width: 960px) {
+  #login-screen { grid-template-columns: minmax(0, 1fr); }
+  .login-brand { padding: 2.5rem 1.5rem 0.5rem; }
+}

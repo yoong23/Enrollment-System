@@ -1,0 +1,20 @@
+/* Printed enrollment slip: when printing, only the slip is shown. */
+#print-sheet { display: none; }
+@media print {
+  @page { margin: 16mm; }
+  html, body { background: #fff !important; color: #000 !important; }
+  body > *:not(#print-sheet) { display: none !important; }
+  #print-sheet { display: block; font-size: 11pt; line-height: 1.4; color: #000; }
+  #print-sheet h1 { font-size: 16pt; text-align: center; margin: 0; }
+  #print-sheet h2 { font-size: 13pt; text-align: center; margin: 0.2rem 0 0; letter-spacing: 0.04em; }
+  #print-sheet .print-meta { text-align: center; margin: 0.3rem 0 1.1rem; }
+  #print-sheet table { width: 100%; border-collapse: collapse; margin-bottom: 1rem; font-size: 11pt; }
+  #print-sheet th, #print-sheet td { border: 1px solid #000; padding: 0.3rem 0.5rem; text-align: left; background: none; color: #000; }
+  #print-sheet .num { text-align: right; }
+  #print-sheet .print-info th { width: 18%; }
+  #print-sheet .print-courses tfoot td { font-weight: 700; }
+  #print-sheet .print-fees { width: 60%; margin-left: auto; }
+  #print-sheet .print-fees .grand td { font-weight: 700; border-top: 3px double #000; }
+  #print-sheet .print-signs { display: flex; justify-content: space-between; gap: 3rem; margin-top: 3.5rem; }
+  #print-sheet .print-signs div { flex: 1; border-top: 1px solid #000; text-align: center; padding-top: 0.3rem; }
+}

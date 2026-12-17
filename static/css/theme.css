@@ -1,0 +1,90 @@
+/* Colors, fonts and the page background: the light and dark themes (change colors here). */
+:root {
+  --text: #1c2040;
+  --muted: #5d6585;
+  --bg: #eef0fb;
+  --bar: rgba(238, 240, 251, 0.72);
+  --glass: rgba(255, 255, 255, 0.74);
+  --edge: rgba(255, 255, 255, 0.85);
+  --solid: #ffffff;
+  --dialog: #ffffff;
+  --field: rgba(255, 255, 255, 0.9);
+  --line: rgba(88, 95, 200, 0.14);
+  --line-strong: rgba(88, 95, 200, 0.28);
+  --soft: rgba(88, 95, 200, 0.07);
+  --primary: #4f46d8;
+  --primary-d: #4038c4;
+  --chip-fg: #4038c4;
+  --grad: linear-gradient(135deg, #4f46d8 0%, #7655ee 100%);
+  --amber: #f59e0b;
+  --ok-bg: rgba(31, 169, 113, 0.14);   --ok-fg: #0f7048;
+  --warn-bg: rgba(245, 158, 11, 0.18); --warn-fg: #8f5206;
+  --bad-bg: rgba(229, 72, 77, 0.13);   --bad-fg: #b92d33;
+  --radius: 18px;
+  --shadow: 0 1px 2px rgba(40, 44, 120, 0.05), 0 10px 30px rgba(40, 44, 120, 0.08);
+  --side: linear-gradient(180deg, #1e1958 0%, #101640 100%);
+  --blob1: rgba(99, 102, 241, 0.30);
+  --blob2: rgba(20, 184, 166, 0.22);
+  --blob3: rgba(245, 158, 11, 0.18);
+  --blob4: rgba(244, 114, 182, 0.18);
+  --dots: rgba(70, 76, 170, 0.16);
+  font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  font-size: 15px;
+  color: var(--text);
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --text: #e9ebff;
+  --muted: #9aa1cc;
+  --bg: #0b0e22;
+  --bar: rgba(11, 14, 34, 0.72);
+  --glass: rgba(26, 30, 66, 0.66);
+  --edge: rgba(255, 255, 255, 0.08);
+  --solid: #171b3d;
+  --dialog: #171b3d;
+  --field: rgba(255, 255, 255, 0.06);
+  --line: rgba(160, 170, 255, 0.14);
+  --line-strong: rgba(160, 170, 255, 0.28);
+  --soft: rgba(160, 170, 255, 0.09);
+  --primary: #8f88ff;
+  --primary-d: #a29cff;
+  --chip-fg: #b4afff;
+  --ok-bg: rgba(52, 211, 153, 0.15);   --ok-fg: #5fe0ae;
+  --warn-bg: rgba(251, 191, 36, 0.16); --warn-fg: #fbc65b;
+  --bad-bg: rgba(248, 113, 113, 0.16); --bad-fg: #ff9a9a;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 30px rgba(0, 0, 0, 0.28);
+  --side: linear-gradient(180deg, #14113f 0%, #0a0e2b 100%);
+  --blob1: rgba(99, 102, 241, 0.34);
+  --blob2: rgba(20, 184, 166, 0.16);
+  --blob3: rgba(245, 158, 11, 0.07);
+  --blob4: rgba(236, 72, 153, 0.14);
+  --dots: rgba(170, 178, 255, 0.14);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.5; }
+h1, h2, h3 { margin: 0; line-height: 1.2; letter-spacing: -0.015em; }
+h2 { font-size: 1.2rem; font-weight: 800; }
+h3 { font-size: 1rem; font-weight: 700; }
+p { margin: 0 0 0.9rem; }
+.muted { color: var(--muted); font-size: 0.92rem; }
+
+/* The page background: soft color glows with a faint dot grid on top (a nod to circuit boards). */
+.backdrop {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(900px 620px at 6% -8%, var(--blob1), transparent 62%),
+    radial-gradient(820px 560px at 100% 2%, var(--blob2), transparent 58%),
+    radial-gradient(760px 620px at 78% 112%, var(--blob3), transparent 62%),
+    radial-gradient(640px 520px at 0% 100%, var(--blob4), transparent 62%),
+    var(--bg);
+}
+.backdrop::after {
+  content: ""; position: absolute; inset: 0;
+  background-image: radial-gradient(var(--dots) 1.2px, transparent 1.4px);
+  background-size: 24px 24px;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 65%);
+  mask-image: linear-gradient(180deg, #000 0%, transparent 65%);
+}
